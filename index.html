@@ -1,0 +1,491 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Omni Platform — download the apps</title>
+<meta name="description" content="Five geoscience apps by Aroharyo: OmniField, OmniShed, OmniGIS, Omni3Dx and OmniSyte. Collect → Connect → Discover. Download the installers and user guides.">
+<meta name="theme-color" content="#1F272E">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Omni Platform — Collect → Connect → Discover">
+<meta property="og:description" content="Five geoscience apps that carry data from the outcrop to the decision. Download the installers and user guides.">
+<meta property="og:url" content="https://aroharyo.github.io/">
+<meta property="og:image" content="https://aroharyo.github.io/assets/img/og.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" type="image/png" href="assets/icons/omnisyte.png">
+<link rel="preload" href="assets/fonts/inter-latin-400-normal.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="assets/fonts/inter-latin-600-normal.woff2" as="font" type="font/woff2" crossorigin>
+<style>
+@font-face{font-family:"Inter";font-style:normal;font-weight:400;font-display:swap;src:url(assets/fonts/inter-latin-400-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:500;font-display:swap;src:url(assets/fonts/inter-latin-500-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:600;font-display:swap;src:url(assets/fonts/inter-latin-600-normal.woff2) format("woff2")}
+@font-face{font-family:"Inter";font-style:normal;font-weight:700;font-display:swap;src:url(assets/fonts/inter-latin-700-normal.woff2) format("woff2")}
+:root{
+  --rtop:#1F272E;--rib:#262F37;--rib-main:#2C3640;--rib-line:#36414B;--nav:#3A4651;--nav2:#45525E;
+  --work:#FFFFFF;--band:#F4F5F7;--line:#CCD0D5;--line-soft:#ECEEF1;
+  --ink:#1F2328;--dim:#5C6370;--lite:#E9ECEF;--lite-dim:#9AA3AB;
+  --teal:#0AA9C0;--teal-d:#0897AB;--teal-dd:#077F91;--teal-soft:#D4F0F4;--teal-mist:#F4FBFC;--brand:#1EAEC3;
+  --slate:#33434F;--ok:#2E7D4F;--bdl:#FBF3D9;
+  --shadow:0 10px 28px rgba(31,39,46,.12),0 2px 6px rgba(31,39,46,.08);
+}
+*{box-sizing:border-box}
+html{scroll-behavior:smooth;scroll-padding-top:64px}
+body{margin:0;font-family:"Inter","Segoe UI",system-ui,sans-serif;font-feature-settings:"cv11","ss01";-webkit-font-smoothing:antialiased;color:var(--ink);background:var(--band);font-size:15px;line-height:1.55}
+a{color:var(--teal-dd)}
+.ic{width:20px;height:20px;fill:currentColor;flex:none;vertical-align:middle}
+.wrap{max-width:1120px;margin:0 auto;padding:0 24px}
+/* top bar */
+.top{position:sticky;top:0;z-index:20;background:rgba(31,39,46,.96);backdrop-filter:blur(6px);border-bottom:1px solid var(--rib-line)}
+.top .wrap{display:flex;align-items:center;gap:20px;height:56px}
+.brand{font-weight:700;font-size:17px;color:var(--lite);text-decoration:none;letter-spacing:-.01em;white-space:nowrap}
+.brand b{color:var(--brand);font-weight:700}
+.top nav{display:flex;gap:4px;margin-left:auto;align-items:center}
+.top nav a{color:var(--lite-dim);text-decoration:none;font-size:13.5px;padding:8px 10px;border-radius:4px}
+.top nav a:hover{color:#fff;background:var(--rib)}
+.lang{display:flex;border:1px solid var(--nav);border-radius:5px;overflow:hidden;margin-left:8px}
+.lang button{background:none;border:0;color:var(--lite-dim);font:600 12px/1 "Inter",sans-serif;padding:7px 10px;cursor:pointer;letter-spacing:.04em}
+.lang button[aria-pressed="true"]{background:var(--teal);color:#fff}
+/* hero */
+.hero{background:var(--rtop) url(assets/img/contours.svg) center/cover no-repeat;color:var(--lite);padding:72px 0 80px;position:relative;overflow:hidden}
+.hero .wrap{display:grid;grid-template-columns:1.15fr .85fr;gap:48px;align-items:center}
+.eyebrow{font-size:12.5px;font-weight:600;letter-spacing:.22em;color:var(--brand);text-transform:uppercase;margin:0 0 14px}
+.hero h1{font-size:clamp(40px,6.2vw,68px);line-height:1.04;margin:0 0 18px;font-weight:700;letter-spacing:-.02em;color:#fff}
+.hero h1 b{color:var(--brand);font-weight:700}
+.lead{font-size:18px;color:#C9D0D6;max-width:560px;margin:0 0 26px}
+.flowline{display:flex;flex-wrap:wrap;gap:8px;align-items:center;margin:0 0 30px;font-size:12.5px;font-weight:600;letter-spacing:.16em;color:var(--brand)}
+.flowline span.sep{color:var(--lite-dim);letter-spacing:0}
+.btns{display:flex;flex-wrap:wrap;gap:12px}
+.btn{display:inline-flex;align-items:center;gap:8px;border-radius:6px;padding:11px 18px;font:500 15px/1.2 "Inter",sans-serif;text-decoration:none;cursor:pointer;border:1px solid transparent;transition:background .15s,border-color .15s,color .15s}
+.btn.primary{background:var(--teal);color:#fff}
+.btn.primary:hover{background:var(--teal-d)}
+.btn.ghost{color:var(--lite);border-color:var(--nav)}
+.btn.ghost:hover{border-color:var(--teal);color:#fff}
+.btn.secondary{background:#fff;color:var(--ink);border-color:var(--line)}
+.btn.secondary:hover{border-color:var(--teal);color:var(--teal-dd)}
+.btn[aria-disabled="true"]{background:var(--band);color:var(--dim);border-color:var(--line-soft);cursor:default;pointer-events:none}
+.btn.sm{padding:9px 14px;font-size:14px}
+.stack{display:grid;grid-template-columns:repeat(5,1fr);gap:10px}
+.stack a{display:flex;flex-direction:column;align-items:center;gap:8px;padding:16px 6px 14px;background:var(--rib);border:1px solid var(--rib-line);border-radius:12px;text-decoration:none;color:var(--lite);transition:border-color .15s,transform .15s}
+.stack a:hover{border-color:var(--teal);transform:translateY(-2px)}
+.stack img{width:44px;height:44px;object-fit:contain}
+.stack b{font-size:13px;font-weight:600}
+.stack small{font-size:9.5px;letter-spacing:.14em;color:var(--brand);font-weight:600}
+.hero-note{margin:14px 2px 0;font-size:12.5px;color:var(--lite-dim)}
+/* sections */
+section{padding:72px 0}
+section.white{background:var(--work)}
+.sec-head{max-width:720px;margin:0 0 32px}
+.sec-head h2{font-size:30px;line-height:1.2;margin:0 0 10px;color:var(--slate);letter-spacing:-.01em;font-weight:600}
+.sec-head p{margin:0;color:var(--dim);font-size:16px}
+/* app rows */
+.apps{display:grid;gap:14px}
+.app{display:grid;grid-template-columns:64px 1fr auto;gap:20px;align-items:center;background:var(--work);border:1px solid var(--line-soft);border-radius:10px;padding:20px 22px;box-shadow:0 1px 2px rgba(31,39,46,.04);transition:box-shadow .15s,border-color .15s}
+.app:hover{box-shadow:var(--shadow);border-color:var(--teal-soft)}
+.app>img{width:56px;height:56px;object-fit:contain}
+.app h3{margin:0;font-size:19px;font-weight:600;color:var(--ink);display:flex;flex-wrap:wrap;align-items:baseline;gap:4px 10px}
+.stage{font-size:10.5px;font-weight:600;letter-spacing:.16em;color:var(--teal-dd);text-transform:uppercase}
+.app p{margin:6px 0 8px;color:var(--dim);font-size:14.5px;max-width:620px}
+.meta{display:flex;flex-wrap:wrap;gap:6px;font-size:12px}
+.chip{display:inline-flex;align-items:center;gap:5px;padding:3px 9px;border-radius:999px;background:var(--band);border:1px solid #E3E5E8;color:var(--slate)}
+.chip .ic{width:14px;height:14px}
+.chip.ver{background:var(--teal-mist);border-color:var(--teal-soft);color:var(--teal-dd);font-weight:600}
+.chip.soon{background:var(--bdl);border-color:#F1E3B3;color:#7A5A00}
+.actions{display:flex;flex-direction:column;gap:8px;min-width:210px}
+.actions .btn{justify-content:center}
+.ask{font-size:12.5px;color:var(--dim);text-align:center}
+.ask a{color:var(--teal-dd)}
+/* loop */
+.loop .scroll{overflow-x:auto;-webkit-overflow-scrolling:touch;border-radius:14px;border:1px solid var(--line-soft)}
+.loop img{width:100%;height:auto;display:block}
+.loop .hint{display:none;font-size:12px;color:var(--dim);margin:6px 2px 0}
+.loop .steps{display:grid;grid-template-columns:repeat(3,1fr);gap:16px;margin-top:22px}
+.loop .steps div{background:var(--band);border-radius:10px;padding:16px 18px}
+.loop .steps b{display:block;font-size:11.5px;letter-spacing:.18em;color:var(--teal-dd);margin-bottom:4px}
+.loop .steps span{color:var(--dim);font-size:14.5px}
+/* install */
+.cols{display:grid;grid-template-columns:1fr 1fr;gap:18px}
+.card{background:var(--work);border:1px solid var(--line-soft);border-radius:10px;padding:22px 24px}
+.card h3{display:flex;align-items:center;gap:10px;margin:0 0 6px;font-size:18px;font-weight:600;color:var(--slate)}
+.card h3 .ic{width:24px;height:24px;color:var(--teal)}
+.card .sub{margin:0 0 14px;color:var(--dim);font-size:13.5px}
+ol.steps{margin:0;padding:0;list-style:none;counter-reset:s}
+ol.steps li{counter-increment:s;display:grid;grid-template-columns:28px 1fr;gap:12px;padding:10px 0;border-top:1px solid var(--line-soft);font-size:14.5px}
+ol.steps li:first-child{border-top:0}
+ol.steps li::before{content:counter(s);width:26px;height:26px;border-radius:50%;background:var(--teal);color:#fff;font-weight:600;font-size:13px;display:grid;place-items:center}
+ol.steps b{font-weight:600}
+code{font-family:ui-monospace,Consolas,monospace;font-size:13px;background:var(--band);border:1px solid var(--line-soft);border-radius:4px;padding:1px 5px}
+/* principles */
+.tiles{display:grid;grid-template-columns:repeat(3,1fr);gap:16px}
+.tile{background:var(--work);border:1px solid var(--line-soft);border-radius:10px;padding:20px}
+.tile .ic{width:28px;height:28px;color:var(--teal)}
+.tile h4{margin:10px 0 4px;font-size:16px;font-weight:600;color:var(--ink)}
+.tile p{margin:0;color:var(--dim);font-size:14px}
+/* footer */
+footer{background:var(--rtop);color:var(--lite-dim);padding:40px 0 34px;font-size:13.5px}
+footer .wrap{display:flex;flex-wrap:wrap;gap:18px 40px;align-items:flex-start;justify-content:space-between}
+footer a{color:var(--lite);text-decoration:none}
+footer .row{display:flex;flex-wrap:wrap;gap:10px;align-items:center}
+footer .linkbtn{background:none;border:1px solid var(--nav);color:var(--lite);border-radius:5px;padding:7px 12px;font:500 13px "Inter",sans-serif;cursor:pointer;display:inline-flex;gap:6px;align-items:center}
+footer .linkbtn:hover{border-color:var(--teal)}
+footer .fine{flex-basis:100%;font-size:12px;color:#7E8891;border-top:1px solid var(--rib-line);padding-top:16px}
+/* stats dialog */
+dialog{border:0;border-radius:8px;padding:0;width:min(640px,calc(100vw - 32px));box-shadow:0 20px 60px rgba(0,0,0,.3);color:var(--ink)}
+dialog::backdrop{background:rgba(31,39,46,.45)}
+.dlg-h{display:flex;align-items:center;gap:10px;padding:16px 20px;border-bottom:1px solid var(--line-soft)}
+.dlg-h h3{margin:0;font-size:16px;font-weight:600;flex:1}
+.dlg-h button{background:none;border:0;cursor:pointer;color:var(--dim);padding:4px;border-radius:4px}
+.dlg-b{padding:16px 20px 20px;max-height:70vh;overflow:auto}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin-bottom:16px}
+.kpi{background:var(--teal-mist);border:1px solid var(--teal-soft);border-radius:8px;padding:12px}
+.kpi b{display:block;font-size:24px;font-weight:700;color:var(--slate);font-variant-numeric:tabular-nums}
+.kpi span{font-size:12px;color:var(--dim)}
+table.st{width:100%;border-collapse:collapse;font-size:13px;font-variant-numeric:tabular-nums}
+table.st th{background:var(--band);font-weight:500;text-align:right;padding:8px;border-bottom:1px solid var(--line)}
+table.st th:first-child,table.st td:first-child{text-align:left}
+table.st td{padding:8px;border-bottom:1px solid var(--line-soft);text-align:right}
+.note{font-size:12px;color:var(--dim);margin:12px 0 0}
+.me{margin-top:14px;display:flex;align-items:center;gap:10px;font-size:13px}
+.toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%) translateY(20px);background:var(--slate);color:#fff;border-left:3px solid var(--teal);padding:10px 16px;border-radius:5px;font-size:13.5px;opacity:0;transition:.25s;pointer-events:none;z-index:50;max-width:calc(100vw - 32px)}
+.toast.show{opacity:1;transform:translateX(-50%)}
+:focus-visible{outline:2px solid var(--teal);outline-offset:2px}
+@media (max-width:900px){
+  .hero .wrap{grid-template-columns:1fr;gap:34px}
+  .tiles{grid-template-columns:1fr 1fr}
+  .top nav a.hide-s{display:none}
+}
+@media (max-width:720px){
+  section{padding:52px 0}
+  .hero{padding:48px 0 56px}
+  .app{grid-template-columns:48px 1fr;gap:14px;padding:18px;align-items:start}
+  .app>img{width:44px;height:44px;margin-top:2px}
+  .loop img{width:900px;max-width:none}
+  .loop .hint{display:block}
+  .actions{grid-column:1/-1;flex-direction:row;flex-wrap:wrap;min-width:0}
+  .actions .btn{flex:1 1 150px}
+  .ask{flex-basis:100%}
+  .cols,.loop .steps{grid-template-columns:1fr}
+  .tiles{grid-template-columns:1fr}
+  .stack{grid-template-columns:repeat(5,minmax(0,1fr));gap:6px}
+  .stack a{padding:12px 2px 10px}
+  .stack img{width:34px;height:34px}
+  .stack b{font-size:11px}
+  .stack small{display:none}
+  .kpis{grid-template-columns:1fr 1fr}
+  .top nav a{display:none}
+}
+@media (prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true"><symbol id="i-download" viewBox="0 -960 960 960"><path d="M480-323.39 314.31-489.08l32.61-32.23 110.39 110V-780h45.38v368.69l110.39-110 32.61 32.23L480-323.39ZM237.69-180q-23.53 0-40.61-17.08T180-237.69V-363h45.39v125.31q0 4.61 3.84 8.46 3.85 3.84 8.46 3.84h484.62q4.61 0 8.46-3.84 3.84-3.85 3.84-8.46V-363H780v125.31q0 23.53-17.08 40.61T722.31-180H237.69Z"/></symbol><symbol id="i-menu_book" viewBox="0 -960 960 960"><path d="M557.69-577.46v-38q32.62-15.15 68.27-22.73 35.66-7.58 74.04-7.58 24.08 0 46.77 3.42 22.69 3.43 45.54 9.04v35.54q-22.46-7.85-44.66-11.38-22.19-3.54-47.65-3.54-38.38 0-74.35 9.11-35.96 9.12-67.96 26.12Zm0 219.23v-39.38q31.85-14.85 68.08-22.27 36.23-7.43 74.23-7.43 24.08 0 46.77 3.43 22.69 3.42 45.54 9.03v35.54q-22.46-7.84-44.66-11.38-22.19-3.54-47.65-3.54-38.38 0-74.35 9.19-35.96 9.19-67.96 26.81Zm0-109.23v-38.77q32.62-15.15 68.27-22.73 35.66-7.58 74.04-7.58 24.08 0 46.77 3.42 22.69 3.43 45.54 9.04v35.54q-22.46-7.85-44.66-11.38-22.19-3.54-47.65-3.54-38.38 0-74.35 9.5-35.96 9.5-67.96 26.5ZM251.08-304.62q54.53 0 106.11 12.89 51.58 12.88 101.73 39.42v-417.38q-45-31.92-99.04-48.81-54.04-16.88-108.8-16.88-37.61 0-69.5 7.38t-67.73 20.23q-4.62 1.54-6.54 4.42-1.92 2.89-1.92 6.35v406.31q0 5 3.84 7.5 3.85 2.5 8.46.96 25.62-11.31 60.7-16.85 35.07-5.54 72.69-5.54Zm253.23 52.31q50.38-26.54 99.92-39.42 49.54-12.89 104.69-12.89 37.62 0 73.5 5.23 35.89 5.24 59.89 13.31 4.61 1.93 8.46-.57 3.84-2.5 3.84-7.89V-697q0-3.46-1.92-6.15-1.92-2.7-6.54-4.62-33.61-14.69-66.43-21.15-32.83-6.46-70.8-6.46-55.15 0-107.57 16.88-52.43 16.89-97.04 48.81v417.38Zm-22.89 67.69q-50.8-35.69-109.65-54.84-58.85-19.16-120.69-19.16-32.47 0-63.77 6.7-31.31 6.69-62.85 17.38-23.1 10.23-43.78-4.34T60-279.46v-420.31q0-15.77 7.77-29t22.54-19.92q37.77-16.54 78.34-24.31t82.43-7.77q62.19 0 120.75 17.39Q430.38-746 481.62-711q50.23-35 108.15-52.38 57.92-17.39 119.15-17.39 41.65 0 82.02 7.77t78.14 24.31q14.76 6.61 22.84 19.88t8.08 29.04v420.31q0 27.12-22.31 41.67-22.31 14.56-45.08 2.48-30.15-10.92-61.15-17.11-31-6.2-62.54-6.2-61.94 0-119.32 19.46-57.37 19.47-108.18 54.54ZM282.15-493.23Z"/></symbol><symbol id="i-android" viewBox="0 -960 960 960"><path d="M73.85-260.39q9.23-96.92 59-176.38Q182.62-516.23 261.08-566l-70.85-118.61q-8.23-12.85-4.11-27.7 4.11-14.84 16.96-22.46 12.84-8.23 27.69-4.42 14.85 3.81 22.46 16.65l73.46 122.62q35.31-14.85 73.73-22.27 38.43-7.42 79.58-7.42t79.58 7.42q38.42 7.42 73.73 22.27l73.46-122.62q7.61-12.84 22.46-16.65 14.85-3.81 27.69 4.42 12.85 7.62 16.66 22.46 3.8 14.85-3.81 27.7L698.92-566q78.46 49.77 128.23 129.23 49.77 79.46 59 176.38H73.85Zm627.99-139.57q1.31-15.96-8.53-31.81-9.85-15.85-24.7-20.46-14.84-4.62-27.07 3.61t-13.85 24.08q-1.61 15.85 8.23 31.69 9.85 15.85 25 20.58 15.16 4.73 27.39-3.5t13.53-24.19Zm-402.45 27.19q14.84-4.62 24.69-20.46 9.84-15.46 8.54-31.62-1.31-16.15-13.54-24.38-12.23-8.23-27.39-3.5-15.15 4.73-25 20.58-9.84 15.46-8.23 31.5 1.62 16.03 13.85 24.26 12.23 8.24 27.08 3.62Z"/></symbol><symbol id="i-desktop_windows" viewBox="0 -960 960 960"><path d="M350.16-140v-45.39h84.46V-280H157.69q-23.53 0-40.61-17.08T100-337.69v-424.62q0-23.53 17.08-40.61T157.69-820h644.62q23.53 0 40.61 17.08T860-762.31v424.62q0 23.53-17.08 40.61T802.31-280H525.38v94.61h84.46V-140H350.16ZM157.69-325.38h644.62q4.61 0 8.46-3.85 3.84-3.85 3.84-8.46v-424.62q0-4.61-3.84-8.46-3.85-3.84-8.46-3.84H157.69q-4.61 0-8.46 3.84-3.84 3.85-3.84 8.46v424.62q0 4.61 3.84 8.46 3.85 3.85 8.46 3.85Zm-12.3 0v-449.23 449.23Z"/></symbol><symbol id="i-arrow_forward" viewBox="0 -960 960 960"><path d="M693.69-457.31H180v-45.38h513.69L448.39-748 480-780l300 300-300 300-31.61-32 245.3-245.31Z"/></symbol><symbol id="i-shield_lock" viewBox="0 -960 960 960"><path d="M480-101.39q-130.38-35.77-215.19-155.19Q180-376 180-521.08v-225.69l300-112.31 300 112.31v225.69q0 145.08-84.81 264.5Q610.38-137.16 480-101.39Zm0-47.38Q591.92-185.23 663.27-289q71.34-103.77 71.34-232.08v-194.07L480-810.85l-254.61 95.7v194.07q0 128.31 71.34 232.08Q368.08-185.23 480-148.77Zm0-330.85Zm-86.54 152.7h173.08q12.52 0 20.68-8.17 8.16-8.16 8.16-20.68v-133.08q0-12.52-8.16-20.68t-20.68-8.16h-10.77v-40q0-31.46-21.96-53.42-21.96-21.97-53.43-21.97-31.46 0-53.42 21.97Q405-589.15 405-557.69v40h-11.54q-12.52 0-20.68 8.16t-8.16 20.68v133.08q0 12.52 8.16 20.68 8.16 8.17 20.68 8.17Zm39.62-190.77v-40q0-19.23 14.04-32.16 14.03-12.92 33.26-12.92 19.24 0 33.27 12.92 14.04 12.93 14.04 32.16v40h-94.61Z"/></symbol><symbol id="i-wifi_off" viewBox="0 -960 960 960"><path d="M804.23-90.16 437.16-457.61q-59 8.38-110.66 36.61-51.65 28.23-88.73 67.08l-46.85-46.85q38.93-39.31 85.35-68.27 46.43-28.96 105.66-44.8l-134.08-133.7q-47.39 20.69-94.39 54.12-47 33.42-84.69 70.11l-46.46-46.84q39.08-39.69 84.31-73.43 45.23-33.73 89.38-55.19l-93.54-93.54 32.62-32.61 702.15 702.15-33 32.61Zm-375.69-68.26q-22-21.81-22-51.66 0-29.46 22-51.46t51.46-22q29.46 0 51.46 22t22 51.46q0 29.85-22 51.66-22 21.8-51.46 21.8t-51.46-21.8Zm296.38-198.96q-25.3-24.31-45.77-39.39-20.46-15.07-52.46-29.84L536-517.69q67.31 3.54 124.04 34 56.73 30.46 109.04 82.15l-44.16 44.16Zm166.31-165.93q-84.92-82.07-188.65-130.34Q598.85-701.92 480-701.92q-32.77 0-63.5 3.73-30.73 3.73-51.42 10.19l-55.69-55.31q35.15-12.15 78.38-19.03 43.23-6.89 92.23-6.89 134.23 0 251.77 54.16 117.54 54.15 206.69 144.92l-47.23 46.84Z"/></symbol><symbol id="i-hub" viewBox="0 -960 960 960"><path d="M160.69-80.69Q130-111.39 130-155.72t30.87-74.85q30.87-30.51 74.85-30.51 13.05 0 24.07 2.7 11.01 2.69 22.13 8.07l100-124.08q-18.23-21.46-26.88-48.07-8.65-26.62-4.04-55.54l-144.46-48.31q-13.85 24.23-37.39 38.04-23.53 13.81-53.76 13.81-43.5 0-74.45-30.84Q10-536.14 10-580.09t30.94-74.7q30.95-30.75 74.78-30.75t74.6 30.82q30.76 30.81 30.76 74.72 0 1.92-.2 4.31-.19 2.38-.19 3.54l145.08 50.07q15.31-27.76 38.12-43.8 22.8-16.04 52.26-22.27v-153.62q-38.61-9.08-60.15-39.15-21.54-30.08-21.54-63.54 0-43.65 30.59-74.6Q435.64-950 480.09-950t74.95 30.94q30.5 30.95 30.5 74.6 0 33.46-21.85 63.54-21.84 30.07-59.84 39.15v153.62q29.46 6.23 52.57 22.27 23.12 16.04 38.81 43.8l144.08-50.07q-.39-1.06-.39-3.54V-580q0-43.91 30.76-74.72 30.77-30.82 74.6-30.82t74.78 30.59Q950-624.36 950-579.91t-30.94 74.95q-30.95 30.5-74.45 30.5-30.23 0-54.07-14-23.85-14-37.08-37.85L609-478q5 28.92-3.54 55.73-8.54 26.81-27.38 47.5l100 124.46q10.61-5.38 21.88-8.07 11.27-2.7 23.88-2.7 44.92 0 75.54 30.51Q830-200.05 830-155.72t-30.69 75.03Q768.61-50 724.28-50t-74.85-30.85q-30.51-30.84-30.51-74.8 0-19.12 5.33-34.57 5.32-15.45 16.83-30.4l-100-124.84q-27.9 15.84-61.49 15.84-33.58 0-61.28-15.84l-99.39 125.84q11.16 14.62 16.66 29.74 5.5 15.11 5.5 34.23 0 43.96-30.51 74.8Q280.05-50 235.72-50t-75.03-30.69Zm-45.05-439.16q25.21 0 42.63-17.52 17.42-17.53 17.42-42.73 0-25.21-17.52-42.63-17.53-17.42-42.73-17.42-25.21 0-42.63 17.52-17.43 17.53-17.43 42.73 0 25.21 17.53 42.63t42.73 17.42Zm162.63 406.94q17.42-17.53 17.42-42.73 0-25.21-17.52-42.63-17.53-17.42-42.73-17.42-25.21 0-42.63 17.52-17.43 17.53-17.43 42.73 0 25.21 17.53 42.63 17.53 17.43 42.73 17.43 25.21 0 42.63-17.53Zm244.46-688.92q17.42-17.53 17.42-42.73 0-25.21-17.52-42.63-17.53-17.43-42.73-17.43-25.21 0-42.63 17.53t-17.42 42.73q0 25.21 17.52 42.63 17.53 17.42 42.73 17.42 25.21 0 42.63-17.52ZM480.31-375q35.38 0 60.04-24.96Q565-424.92 565-460.31q0-35.38-24.77-60.04Q515.47-545 480-545q-35.08 0-60.04 24.77Q395-495.47 395-460q0 35.08 24.96 60.04T480.31-375Zm286.88 262.09q17.43-17.53 17.43-42.73 0-25.21-17.53-42.63t-42.73-17.42q-25.21 0-42.63 17.52-17.42 17.53-17.42 42.73 0 25.21 17.52 42.63 17.53 17.43 42.73 17.43 25.21 0 42.63-17.53Zm120-424.46q17.43-17.53 17.43-42.73 0-25.21-17.53-42.63t-42.73-17.42q-25.21 0-42.63 17.52-17.42 17.53-17.42 42.73 0 25.21 17.52 42.63 17.53 17.42 42.73 17.42 25.21 0 42.63-17.52ZM480-844.46ZM115.54-580ZM480-460Zm364.46-120ZM235.54-155.54Zm488.92 0Z"/></symbol><symbol id="i-table_chart" viewBox="0 -960 960 960"><path d="M762.31-140.62H197.69q-23.53 0-40.61-17.08T140-198.31v-564q0-23.53 17.08-40.61T197.69-820h564.62q23.53 0 40.61 17.08T820-762.31v564q0 23.53-17.08 40.61t-40.61 17.08ZM185.39-629.38h589.22v-132.93q0-4.61-3.84-8.46-3.85-3.84-8.46-3.84H197.69q-4.61 0-8.46 3.84-3.84 3.85-3.84 8.46v132.93ZM315-584H185.39v385.69q0 4.62 3.84 8.46 3.85 3.85 8.46 3.85H315v-398Zm330 0v398h117.31q4.61 0 8.46-3.85 3.84-3.84 3.84-8.46V-584H645Zm-45.38 0H360.38v398h239.24v-398Z"/></symbol><symbol id="i-format_quote" viewBox="0 -960 960 960"><path d="m260.31-253.85 95.54-165.07q-7.31 2.53-16.39 3.8-9.07 1.27-17.15 1.27-61 0-103.58-42.93-42.57-42.93-42.57-103.22 0-61 42.57-103.58 42.58-42.57 103.58-42.57 60.29 0 103.22 42.57 42.93 42.58 42.93 103.45 0 19.98-5.11 38.44-5.12 18.46-14.97 35.54l-133.77 232.3h-54.3Zm355.38 0 95.54-165.07q-7.31 2.53-16.38 3.8-9.08 1.27-17.16 1.27-61 0-103.57-42.93-42.58-42.93-42.58-103.22 0-61.38 42.58-103.77 42.57-42.38 103.57-42.38 60.29 0 103.22 42.57 42.93 42.58 42.93 103.45 0 19.98-5.11 38.44-5.12 18.46-14.96 35.54L670-253.85h-54.31ZM384.77-497.54q26-26 26-62.46t-26-62.46q-26-26-62.46-26t-62.46 26q-26 26-26 62.46t26 62.46q26 26 62.46 26t62.46-26Zm355.38 0q26-26 26-62.46t-26-62.46q-26-26-62.46-26t-62.46 26q-26 26-26 62.46t26 62.46q26 26 62.46 26t62.46-26ZM677.69-560Zm-355.38 0Z"/></symbol><symbol id="i-palette" viewBox="0 -960 960 960"><path d="M479.23-100q-77.77 0-146.92-29.96-69.16-29.96-120.77-81.58-51.62-51.61-81.58-120.96T100-480q0-80.38 30.46-149.73t83.27-120.65q52.81-51.31 123.85-80.46Q408.62-860 489.38-860q74.39 0 141.54 24.77 67.16 24.77 117.96 69.08 50.81 44.3 80.96 105.15Q860-600.15 860-527.77q0 98.77-56.65 158.19-56.66 59.42-156.04 59.42h-73.08q-23.77 0-41 17.66Q516-274.85 516-251.69q0 29.69 14.69 47.15 14.69 17.46 14.69 40.54 0 30.69-17.15 47.34-17.15 16.66-49 16.66Zm.77-380Zm-199.73 6.96q12.88-12.88 12.88-29.81 0-16.92-12.88-29.8-12.89-12.89-29.81-12.89-16.92 0-29.81 12.89-12.88 12.88-12.88 29.8 0 16.93 12.88 29.81 12.89 12.89 29.81 12.89 16.92 0 29.81-12.89Zm124.46-167.31q12.88-12.88 12.88-29.8 0-16.93-12.88-29.81-12.88-12.89-29.81-12.89-16.92 0-29.8 12.89-12.89 12.88-12.89 29.81 0 16.92 12.89 29.8 12.88 12.89 29.8 12.89 16.93 0 29.81-12.89Zm210.15 0q12.89-12.88 12.89-29.8 0-16.93-12.89-29.81-12.88-12.89-29.8-12.89-16.93 0-29.81 12.89-12.88 12.88-12.88 29.81 0 16.92 12.88 29.8 12.88 12.89 29.81 12.89 16.92 0 29.8-12.89Zm127.93 167.31q12.88-12.88 12.88-29.81 0-16.92-12.88-29.8-12.89-12.89-29.81-12.89-16.92 0-29.81 12.89-12.88 12.88-12.88 29.8 0 16.93 12.88 29.81 12.89 12.89 29.81 12.89 16.92 0 29.81-12.89ZM479.23-145.39q11 0 15.89-4.5Q500-154.39 500-164q0-14-14.69-26.39-14.69-12.38-14.69-51.84 0-45.62 29.8-79.46 29.81-33.85 74.66-33.85h72.23q77.92 0 122.61-45.84 44.69-45.85 44.69-126.39 0-129.31-98.46-208.08-98.46-78.76-226.77-78.76-144.46 0-244.23 96.96-99.76 96.96-99.76 237.65 0 138.69 97.76 236.65 97.77 97.96 236.08 97.96Z"/></symbol><symbol id="i-close" viewBox="0 -960 960 960"><path d="m250.92-218.92-32-32L448-480 218.92-709.08l32-32L480-512l229.08-229.08 32 32L512-480l229.08 229.08-32 32L480-448 250.92-218.92Z"/></symbol><symbol id="i-mail" viewBox="0 -960 960 960"><path d="M157.69-180q-23.53 0-40.61-17.08T100-237.69v-484.62q0-23.53 17.08-40.61T157.69-780h644.62q23.53 0 40.61 17.08T860-722.31v484.62q0 23.53-17.08 40.61T802.31-180H157.69ZM480-473.92 145.39-695.39v457.7q0 5.38 3.46 8.84t8.84 3.46h644.62q5.38 0 8.84-3.46t3.46-8.84v-457.7L480-473.92Zm0-47.7 325.61-212.99H155.39L480-521.62ZM145.39-695.39v-39.22 496.92q0 5.38 3.46 8.84t8.84 3.46h-12.3v-470Z"/></symbol><symbol id="i-open_in_new" viewBox="0 -960 960 960"><path d="M197.69-140q-23.53 0-40.61-17.08T140-197.69v-564.62q0-23.53 17.08-40.61T197.69-820h251.69v45.39H197.69q-4.61 0-8.46 3.84-3.84 3.85-3.84 8.46v564.62q0 4.61 3.84 8.46 3.85 3.84 8.46 3.84h564.62q4.61 0 8.46-3.84 3.84-3.85 3.84-8.46v-251.69H820v251.69q0 23.53-17.08 40.61T762.31-140H197.69Zm186.62-211.69-32-32.62 390.31-390.3H530.15V-820H820v289.85h-45.39V-742l-390.3 390.31Z"/></symbol><symbol id="i-check_circle" viewBox="0 -960 960 960"><path d="M421-311.46 690.54-581l-34.85-34.23L421-380.15 302.54-498.61l-33.85 34.23L421-311.46ZM480.07-100q-78.22 0-147.4-29.92t-120.99-81.71q-51.81-51.79-81.75-120.94Q100-401.71 100-479.93q0-78.84 29.92-148.21t81.71-120.68q51.79-51.31 120.94-81.25Q401.71-860 479.93-860q78.84 0 148.21 29.92t120.68 81.21q51.31 51.29 81.25 120.63Q860-558.9 860-480.07q0 78.22-29.92 147.4t-81.21 120.99q-51.29 51.81-120.63 81.75Q558.9-100 480.07-100Zm-.07-45.39q139.69 0 237.15-97.76 97.46-97.77 97.46-236.85 0-139.69-97.46-237.15-97.46-97.46-237.15-97.46-139.08 0-236.85 97.46-97.76 97.46-97.76 237.15 0 139.08 97.76 236.85 97.77 97.76 236.85 97.76ZM480-480Z"/></symbol><symbol id="i-hourglass_empty" viewBox="0 -960 960 960"><path d="M307.23-145.39h345.54v-125.07q0-72.39-50.19-122.85-50.2-50.46-122.58-50.46t-122.58 50.46q-50.19 50.46-50.19 122.85v125.07ZM602.58-567q50.19-50.77 50.19-123.15v-124.46H307.23v124.46q0 72.38 50.19 123.15 50.2 50.77 122.58 50.77T602.58-567ZM180-100v-45.39h81.85v-125.07q0-75.23 45.38-133.81 45.39-58.58 117.54-75.73-72.15-18.15-117.54-76.92-45.38-58.77-45.38-133.23v-124.46H180V-860h600v45.39h-81.85v124.46q0 74.46-45.38 133.23-45.39 58.77-117.54 76.92 72.15 17.15 117.54 75.73 45.38 58.58 45.38 133.81v125.07H780V-100H180Z"/></symbol><symbol id="i-bar_chart" viewBox="0 -960 960 960"><path d="M654.61-180v-236.15H780V-180H654.61Zm-237.3 0v-600h125.38v600H417.31ZM180-180v-403.84h125.39V-180H180Z"/></symbol><symbol id="i-translate" viewBox="0 -960 960 960"><path d="m475.38-100 180.39-460h58.61l180.39 460h-49.62l-46.92-118.54H570.92L524.38-100h-49ZM162-218.31l-32-32L328.31-449q-46.39-48-82.04-103.08-35.65-55.07-51.35-102.53h49.62q14.46 39.15 44.65 85 30.19 45.84 71.73 88 52.16-53.77 92.7-122.7 40.53-68.92 55.23-130.3H67.69V-780h269.62v-64.61h45.38V-780h269.62v45.39h-95.7Q540-662.77 495.5-585.12 451-507.46 392.54-448.39l103.15 105.54-18.23 47.62-117.54-121.16L162-218.31Zm425.31-42.15h194.54l-97.08-250.31-97.46 250.31Z"/></symbol><symbol id="i-schedule" viewBox="0 -960 960 960"><path d="m630.08-295.46 33.84-33.85-159-160.01v-200.22h-45.38v218.85l170.54 175.23ZM480.07-100q-78.22 0-147.4-29.92t-120.99-81.71q-51.81-51.79-81.75-120.94Q100-401.71 100-479.93q0-78.22 29.92-147.4t81.71-120.99q51.79-51.81 120.94-81.75Q401.71-860 479.93-860q78.22 0 147.4 29.92t120.99 81.71q51.81 51.79 81.75 120.94Q860-558.29 860-480.07q0 78.22-29.92 147.4t-81.71 120.99q-51.79 51.81-120.94 81.75Q558.29-100 480.07-100ZM480-480Zm0 334.61q138.08 0 236.35-98.26 98.26-98.27 98.26-236.35 0-138.08-98.26-236.35-98.27-98.26-236.35-98.26-138.08 0-236.35 98.26-98.26 98.27-98.26 236.35 0 138.08 98.26 236.35 98.27 98.26 236.35 98.26Z"/></symbol><symbol id="i-arrow_downward" viewBox="0 -960 960 960"><path d="M457.31-780v513.69L212-512l-32 32 300 300 300-300-32-32-245.31 245.69V-780h-45.38Z"/></symbol></svg>
+<header class="top">
+  <div class="wrap">
+    <a class="brand" href="#top">Omni <b>Platform</b></a>
+    <nav aria-label="Sections">
+      <a href="#apps" data-i18n="nav_apps">Apps</a>
+      <a href="#loop" class="hide-s" data-i18n="nav_loop">How it fits</a>
+      <a href="#install" data-i18n="nav_install">Install</a>
+      <div class="lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="id" aria-pressed="false">ID</button>
+      </div>
+    </nav>
+  </div>
+</header>
+
+<main id="top">
+<section class="hero">
+  <div class="wrap">
+    <div>
+      <p class="eyebrow" data-i18n="eyebrow">Geoscience software · by Aroharyo</p>
+      <h1>Omni <b>Platform</b></h1>
+      <p class="lead" data-i18n="lead">Five apps that carry geoscience data from the outcrop to the decision. Collect it once in the field, connect it in one checked database, then discover what it means in maps, 3D models and statistics.</p>
+      <div class="flowline" aria-label="Collect, connect, discover"><span data-i18n="collect">COLLECT</span><span class="sep">→</span><span data-i18n="connect">CONNECT</span><span class="sep">→</span><span data-i18n="discover">DISCOVER</span></div>
+      <div class="btns">
+        <a class="btn primary" href="#apps"><svg class="ic"><use href="#i-download"/></svg><span data-i18n="cta_get">Get the apps</span></a>
+        <a class="btn ghost" href="#loop"><span data-i18n="cta_how">How it fits together</span><svg class="ic"><use href="#i-arrow_forward"/></svg></a>
+      </div>
+    </div>
+    <div>
+      <div class="stack" id="stack"></div>
+      <p class="hero-note" data-i18n="hero_note">Offline first · no account · no telemetry · English and Bahasa Indonesia</p>
+    </div>
+  </div>
+</section>
+
+<section id="apps">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="apps_h">Download the apps</h2>
+      <p data-i18n="apps_p">Each button gets the newest installer and user guide straight from the app's release page on GitHub.</p>
+    </div>
+    <div class="apps" id="apps-list"></div>
+  </div>
+</section>
+
+<section id="loop" class="white loop">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="loop_h">One data loop</h2>
+      <p data-i18n="loop_p">From the outcrop to the decision without typing a value twice: each app hands its data to the next in a format it already reads.</p>
+    </div>
+    <div class="scroll"><img src="assets/img/flow-light.svg" width="1280" height="420" alt="OmniField collects, OmniShed checks and connects, OmniGIS, Omni3Dx and OmniSyte discover; maps go back to the field as KMZ or GeoPDF." loading="lazy"></div>
+    <p class="hint" data-i18n="loop_hint">Swipe the diagram sideways to see all of it.</p>
+    <div class="steps">
+      <div><b data-i18n="collect">COLLECT</b><span data-i18n="loop_1">OmniField records stations, structures, samples, photos and drillhole logs on a phone or tablet, offline.</span></div>
+      <div><b data-i18n="connect">CONNECT</b><span data-i18n="loop_2">OmniShed checks every import, reads lab certificates as they come and keeps one approved copy of the data.</span></div>
+      <div><b data-i18n="discover">DISCOVER</b><span data-i18n="loop_3">OmniGIS maps it, Omni3Dx models it, OmniSyte analyses it and writes the report.</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="install">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="inst_h">Install in a minute</h2>
+      <p data-i18n="inst_p">No admin rights, no account, no licence key.</p>
+    </div>
+    <div class="cols">
+      <div class="card">
+        <h3><svg class="ic"><use href="#i-android"/></svg><span data-i18n="and_h">Android — OmniField</span></h3>
+        <p class="sub" data-i18n="and_sub">Android 8.0 or later, phone or tablet</p>
+        <ol class="steps">
+          <li><span data-i18n-html="and_1"><b>Download</b> the <code>.apk</code> with the button above, on the phone.</span></li>
+          <li><span data-i18n-html="and_2"><b>Open</b> it and allow <i>Install unknown apps</i> for your browser or file manager when Android asks.</span></li>
+          <li><span data-i18n-html="and_3"><b>Allow</b> location and camera when the app asks; it works without signal.</span></li>
+          <li><span data-i18n-html="and_4"><b>Update</b> by installing the new APK over the old one. Your projects stay.</span></li>
+        </ol>
+      </div>
+      <div class="card">
+        <h3><svg class="ic"><use href="#i-desktop_windows"/></svg><span data-i18n="win_h">Windows — OmniShed, OmniGIS, Omni3Dx, OmniSyte</span></h3>
+        <p class="sub" data-i18n="win_sub">Windows 10 or 11, 64-bit, 8 GB RAM</p>
+        <ol class="steps">
+          <li><span data-i18n-html="win_1"><b>Download</b> the <code>…-Setup-x.y.z.exe</code> with the button above.</span></li>
+          <li><span data-i18n-html="win_2"><b>Run</b> it. It installs for your Windows user only. If SmartScreen warns, choose <i>More info › Run anyway</i>.</span></li>
+          <li><span data-i18n-html="win_3"><b>Check</b> (optional): <code>Get-FileHash .\file.exe</code> in PowerShell should match the SHA-256 on the release page.</span></li>
+          <li><span data-i18n-html="win_4"><b>Update</b> by running the new setup over the old one. Projects and settings stay.</span></li>
+        </ol>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="white">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2 data-i18n="sh_h">What every Omni app shares</h2>
+    </div>
+    <div class="tiles">
+      <div class="tile"><svg class="ic"><use href="#i-wifi_off"/></svg><h4 data-i18n="p1_h">Offline first</h4><p data-i18n="p1">No account, no licence server, no telemetry, no automatic updates. Online maps are features you switch on.</p></div>
+      <div class="tile"><svg class="ic"><use href="#i-shield_lock"/></svg><h4 data-i18n="p2_h">Your data stays yours</h4><p data-i18n="p2">Projects are ordinary files on your own disk or phone. The desktop apps log every network request they make.</p></div>
+      <div class="tile"><svg class="ic"><use href="#i-hub"/></svg><h4 data-i18n="p3_h">One dataset, many views</h4><p data-i18n="p3">Select on a chart and it lights up on the map and the log.</p></div>
+      <div class="tile"><svg class="ic"><use href="#i-table_chart"/></svg><h4 data-i18n="p4_h">Every result becomes data</h4><p data-i18n="p4">Domains, classes and calculations go back into the table as columns.</p></div>
+      <div class="tile"><svg class="ic"><use href="#i-format_quote"/></svg><h4 data-i18n="p5_h">Methods you can cite</h4><p data-i18n="p5">Each diagram and model names its source.</p></div>
+      <div class="tile"><svg class="ic"><use href="#i-palette"/></svg><h4 data-i18n="p6_h">One look</h4><p data-i18n="p6">The same layout, colours and words in every app, and the same data names from field to report.</p></div>
+    </div>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div>
+      <div class="brand" style="font-size:16px">Omni <b>Platform</b></div>
+      <div data-i18n="ft_by">Built by a geoscientist, for geoscientists.</div>
+    </div>
+    <div class="row">
+      <a class="linkbtn" href="mailto:fajriasfaro@gmail.com?subject=Omni%20Platform"><svg class="ic"><use href="#i-mail"/></svg>fajriasfaro@gmail.com</a>
+      <a class="linkbtn" href="https://github.com/Aroharyo" target="_blank" rel="noopener"><svg class="ic"><use href="#i-open_in_new"/></svg>GitHub</a>
+      <button class="linkbtn" type="button" id="open-stats"><svg class="ic"><use href="#i-bar_chart"/></svg><span data-i18n="ft_stats">Page statistics</span></button>
+    </div>
+    <p class="fine"><span data-i18n="ft_priv">This page counts visits and download clicks as plain totals: no cookies, no personal data.</span> © 2026 Aroharyo · fajriasfaro@gmail.com. <span data-i18n="ft_rights">All rights reserved.</span></p>
+  </div>
+</footer>
+
+<dialog id="stats" aria-labelledby="stats-h">
+  <div class="dlg-h"><svg class="ic" style="color:var(--teal)"><use href="#i-bar_chart"/></svg><h3 id="stats-h" data-i18n="st_h">Page statistics</h3><button type="button" id="close-stats" aria-label="Close"><svg class="ic"><use href="#i-close"/></svg></button></div>
+  <div class="dlg-b">
+    <div class="kpis">
+      <div class="kpi"><b id="k-visits">–</b><span data-i18n="st_visits">Page visits</span></div>
+      <div class="kpi"><b id="k-visitors">–</b><span data-i18n="st_visitors">Visitors (browsers)</span></div>
+      <div class="kpi"><b id="k-clicks">–</b><span data-i18n="st_clicks">Download clicks</span></div>
+    </div>
+    <table class="st">
+      <thead><tr><th data-i18n="st_app">App</th><th data-i18n="st_inst">Installer clicks</th><th data-i18n="st_guide">Guide clicks</th><th data-i18n="st_gh">GitHub downloads</th></tr></thead>
+      <tbody id="st-body"></tbody>
+    </table>
+    <p class="note" data-i18n="st_note">Clicks are counted on this page. GitHub downloads count every download of the installer from GitHub, from this page or elsewhere.</p>
+    <div class="me"><button class="btn secondary sm" type="button" id="me-btn"></button><span id="me-txt" style="color:var(--dim)"></span></div>
+  </div>
+</dialog>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+(function(){
+"use strict";
+var OWNER="Aroharyo", NS="aroharyo.github.io", CNT="https://abacus.jasoncameron.dev";
+var APPS=[
+ {k:"omnifield",n:"OmniField",st:{en:"Collect",id:"Collect"},ver:"2.1",os:"android",ext:/\.apk$/i,
+  d:{en:"Field app: map stations, structures, samples and photos on offline maps, log drillholes with core-tray photos, run survey traverses, and keep a pocket reference of field notes.",
+     id:"Aplikasi lapangan: petakan stasiun, struktur, sampel dan foto di peta offline, logging lubang bor dengan foto core tray, survei traverse, dan buku saku catatan lapangan."},
+  pl:{en:"Android 8+ · phone & tablet",id:"Android 8+ · ponsel & tablet"}},
+ {k:"omnished",n:"OmniShed",st:{en:"Connect",id:"Connect"},ver:"2.1",os:"win",ext:/\.exe$/i,
+  d:{en:"Geological database: drillholes, assays, QAQC and approvals in one checked store. 42 checks on every import, lab certificates read as they come, 8 user roles.",
+     id:"Basis data geologi: lubang bor, assay, QAQC dan persetujuan dalam satu tempat yang terperiksa. 42 pemeriksaan di setiap impor, sertifikat lab dibaca apa adanya, 8 peran pengguna."},
+  pl:{en:"Windows 10/11",id:"Windows 10/11"}},
+ {k:"omnigis",n:"OmniGIS",st:{en:"Discover · Map",id:"Discover · Peta"},ver:"1.6",os:"win",ext:/\.exe$/i,
+  d:{en:"2D maps: edit, analyse and print geology maps, sections and field sheets. 125 tools, 1,316 map symbols plus 205 geology patterns, 200+ coordinate systems.",
+     id:"Peta 2D: sunting, analisis dan cetak peta geologi, penampang dan lembar lapangan. 125 alat, 1.316 simbol peta plus 205 pola geologi, 200+ sistem koordinat."},
+  pl:{en:"Windows 10/11",id:"Windows 10/11"}},
+ {k:"omni3dx",n:"Omni3Dx",st:{en:"Discover · Model",id:"Discover · Model"},ver:"3.5",os:"win",ext:/\.exe$/i,
+  d:{en:"3D workspace: drillholes, sections, seam models, wireframes, volumes by bench and plans. 391 tools found with Ctrl+K; reads 30 file types and writes 17.",
+     id:"Ruang kerja 3D: lubang bor, penampang, model seam, wireframe, volume per bench dan peta rencana. 391 alat lewat Ctrl+K; membaca 30 jenis file dan menulis 17."},
+  pl:{en:"Windows 10/11",id:"Windows 10/11"}},
+ {k:"omnisyte",n:"OmniSyte",st:{en:"Discover · Analyse",id:"Discover · Analisis"},ver:"3.6.1",os:"win",ext:/\.exe$/i,
+  d:{en:"Analytics and reports: QAQC, statistics, 248 diagrams that each cite their source, 12 deposit models, explained machine learning and a one-click report in Word.",
+     id:"Analitik dan laporan: QAQC, statistik, 248 diagram yang masing-masing menyebut sumbernya, 12 model endapan, machine learning yang dijelaskan, dan laporan sekali klik ke Word."},
+  pl:{en:"Windows 10/11",id:"Windows 10/11"}}
+];
+var T={
+ en:{dl:"Download installer",guide:"User guide (PDF)",notes:"Release notes",soon:"Coming soon",latest:"Latest",ver:"Version",
+     ask:"Need it now?",askl:"Ask by e-mail",dls:"downloads",toast_dl:"Download started",toast_none:"Not published yet",
+     me_on:"Don't count my visits",me_off:"Count my visits again",me_t_on:"Your visits on this browser are counted.",me_t_off:"Your visits on this browser are not counted.",
+     st_err:"The counter service didn't answer. Try again later."},
+ id:{dl:"Unduh installer",guide:"Panduan (PDF)",notes:"Catatan rilis",soon:"Segera hadir",latest:"Terbaru",ver:"Versi",
+     ask:"Butuh sekarang?",askl:"Minta lewat e-mail",dls:"unduhan",toast_dl:"Unduhan dimulai",toast_none:"Belum dirilis",
+     me_on:"Jangan hitung kunjungan saya",me_off:"Hitung kunjungan saya lagi",me_t_on:"Kunjungan Anda di browser ini dihitung.",me_t_off:"Kunjungan Anda di browser ini tidak dihitung.",
+     st_err:"Layanan penghitung tidak menjawab. Coba lagi nanti."}
+};
+var TXT={id:{
+ nav_apps:"Aplikasi",nav_loop:"Alur data",nav_install:"Instal",eyebrow:"Perangkat lunak geosains · oleh Aroharyo",
+ lead:"Lima aplikasi yang membawa data geosains dari singkapan sampai keputusan. Kumpulkan sekali di lapangan, hubungkan dalam satu basis data yang terperiksa, lalu temukan maknanya lewat peta, model 3D dan statistik.",
+ collect:"COLLECT",connect:"CONNECT",discover:"DISCOVER",cta_get:"Dapatkan aplikasinya",cta_how:"Cara kerjanya",
+ hero_note:"Offline · tanpa akun · tanpa telemetri · Bahasa Inggris dan Indonesia",
+ apps_h:"Unduh aplikasinya",apps_p:"Setiap tombol mengambil installer dan panduan terbaru langsung dari halaman rilis aplikasi di GitHub.",
+ loop_h:"Satu alur data",loop_p:"Dari singkapan sampai keputusan tanpa mengetik ulang satu nilai pun: setiap aplikasi menyerahkan datanya ke aplikasi berikutnya dalam format yang sudah dibacanya.",loop_hint:"Geser diagram ke samping untuk melihat seluruhnya.",
+ loop_1:"OmniField merekam stasiun, struktur, sampel, foto dan log bor di ponsel atau tablet, tanpa sinyal.",
+ loop_2:"OmniShed memeriksa setiap impor, membaca sertifikat lab apa adanya, dan menyimpan satu salinan data yang disetujui.",
+ loop_3:"OmniGIS memetakannya, Omni3Dx memodelkannya, OmniSyte menganalisis dan menulis laporannya.",
+ inst_h:"Instal dalam semenit",inst_p:"Tanpa hak admin, tanpa akun, tanpa kunci lisensi.",
+ and_h:"Android — OmniField",and_sub:"Android 8.0 atau lebih baru, ponsel atau tablet",
+ and_1:"<b>Unduh</b> file <code>.apk</code> dengan tombol di atas, dari ponsel.",
+ and_2:"<b>Buka</b> file itu dan izinkan <i>Instal aplikasi tidak dikenal</i> untuk browser atau pengelola file saat Android meminta.",
+ and_3:"<b>Izinkan</b> lokasi dan kamera saat aplikasi meminta; aplikasi tetap jalan tanpa sinyal.",
+ and_4:"<b>Perbarui</b> dengan memasang APK baru di atas yang lama. Proyek Anda tetap ada.",
+ win_h:"Windows — OmniShed, OmniGIS, Omni3Dx, OmniSyte",win_sub:"Windows 10 atau 11, 64-bit, RAM 8 GB",
+ win_1:"<b>Unduh</b> file <code>…-Setup-x.y.z.exe</code> dengan tombol di atas.",
+ win_2:"<b>Jalankan</b>. Terpasang hanya untuk pengguna Windows Anda. Jika SmartScreen memperingatkan, pilih <i>More info › Run anyway</i>.",
+ win_3:"<b>Periksa</b> (opsional): <code>Get-FileHash .\\file.exe</code> di PowerShell harus sama dengan SHA-256 di halaman rilis.",
+ win_4:"<b>Perbarui</b> dengan menjalankan setup baru di atas yang lama. Proyek dan pengaturan tetap ada.",
+ sh_h:"Kesamaan setiap aplikasi Omni",
+ p1_h:"Offline lebih dulu",p1:"Tanpa akun, tanpa server lisensi, tanpa telemetri, tanpa pembaruan otomatis. Peta online hanya jika Anda menyalakannya.",
+ p2_h:"Data tetap milik Anda",p2:"Proyek adalah file biasa di disk atau ponsel Anda. Aplikasi desktop mencatat setiap permintaan jaringan.",
+ p3_h:"Satu data, banyak tampilan",p3:"Pilih di grafik, langsung terlihat di peta dan di log.",
+ p4_h:"Setiap hasil menjadi data",p4:"Domain, kelas dan perhitungan kembali ke tabel sebagai kolom.",
+ p5_h:"Metode yang bisa dikutip",p5:"Setiap diagram dan model menyebutkan sumbernya.",
+ p6_h:"Satu tampilan",p6:"Tata letak, warna dan istilah yang sama di setiap aplikasi, dan nama data yang sama dari lapangan sampai laporan.",
+ ft_by:"Dibuat oleh ahli geologi, untuk ahli geologi.",ft_stats:"Statistik halaman",
+ ft_priv:"Halaman ini menghitung kunjungan dan klik unduhan sebagai total saja: tanpa cookie, tanpa data pribadi.",ft_rights:"Hak cipta dilindungi.",
+ st_h:"Statistik halaman",st_visits:"Kunjungan halaman",st_visitors:"Pengunjung (browser)",st_clicks:"Klik unduhan",
+ st_app:"Aplikasi",st_inst:"Klik installer",st_guide:"Klik panduan",st_gh:"Unduhan GitHub",
+ st_note:"Klik dihitung di halaman ini. Unduhan GitHub menghitung setiap unduhan installer dari GitHub, dari halaman ini maupun dari tempat lain."
+}};
+var EN={}; var lang="en";
+function ls(k,v){try{if(v===undefined)return localStorage.getItem(k);if(v===null)localStorage.removeItem(k);else localStorage.setItem(k,v)}catch(e){return null}}
+function esc(s){return String(s).replace(/[&<>"']/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]})}
+function t(k){return T[lang][k]}
+function fmt(n){return (n==null||isNaN(n))?"–":Number(n).toLocaleString(lang==="id"?"id-ID":"en-US")}
+var toastT;function toast(m){var e=document.getElementById("toast");e.textContent=m;e.classList.add("show");clearTimeout(toastT);toastT=setTimeout(function(){e.classList.remove("show")},2600)}
+
+/* counters (plain totals, no cookies) */
+var counting=ls("omni-nocount")!=="1";
+function hit(key){if(!counting)return;try{fetch(CNT+"/hit/"+encodeURIComponent(NS)+"/"+encodeURIComponent(key),{keepalive:true,mode:"cors"}).catch(function(){})}catch(e){}}
+function getCount(key){return fetch(CNT+"/get/"+encodeURIComponent(NS)+"/"+encodeURIComponent(key)).then(function(r){if(r.status===404)return 0;if(!r.ok)throw 0;return r.json().then(function(j){return Number(j.value)||0})})}
+
+/* releases from GitHub (cached 20 min) */
+var REL={};
+function pickAssets(app,rels){
+  var out={rel:null,inst:null,guide:null,total:0};
+  rels.forEach(function(r){(r.assets||[]).forEach(function(a){if(app.ext.test(a.name))out.total+=a.download_count||0})});
+  for(var i=0;i<rels.length;i++){var r=rels[i];if(r.draft||r.prerelease)continue;
+    var inst=(r.assets||[]).filter(function(a){return app.ext.test(a.name)});
+    if(!inst.length)continue;
+    inst.sort(function(a,b){return (/debug/i.test(a.name)?1:0)-(/debug/i.test(b.name)?1:0)});
+    out.rel=r;out.inst=inst[0];
+    out.guide=(r.assets||[]).filter(function(a){return /\.pdf$/i.test(a.name)}).sort(function(a,b){return (/guide/i.test(b.name)?1:0)-(/guide/i.test(a.name)?1:0)})[0]||null;
+    break}
+  return out}
+function loadReleases(){
+  var cached=null;try{cached=JSON.parse(ls("omni-rel-v1")||"null")}catch(e){}
+  if(cached&&Date.now()-cached.t<20*60*1000){REL=cached.d;return Promise.resolve()}
+  return Promise.all(APPS.map(function(app){
+    return fetch("https://api.github.com/repos/"+OWNER+"/"+app.k+"/releases?per_page=30",{headers:{Accept:"application/vnd.github+json"}})
+      .then(function(r){if(!r.ok)throw r.status;return r.json()})
+      .then(function(rels){var p=pickAssets(app,rels);REL[app.k]={tag:p.rel&&p.rel.tag_name,url:p.rel&&p.rel.html_url,inst:p.inst&&{u:p.inst.browser_download_url,n:p.inst.name,s:p.inst.size},guide:p.guide&&{u:p.guide.browser_download_url,n:p.guide.name},total:p.total}})
+      .catch(function(){REL[app.k]=REL[app.k]||{err:1}})
+  })).then(function(){if(!APPS.some(function(a){return REL[a.k]&&REL[a.k].err}))ls("omni-rel-v1",JSON.stringify({t:Date.now(),d:REL}))})}
+
+function mb(s){return s?(s/1048576).toFixed(s>1e8?0:1)+" MB":""}
+function render(){
+  var st=document.getElementById("stack");
+  st.innerHTML=APPS.map(function(a){return '<a href="#app-'+a.k+'"><img src="assets/icons/'+a.k+'.png" alt="" width="44" height="44"><b>'+a.n+'</b><small>'+esc(a.st.en.split(" · ")[0].toUpperCase())+'</small></a>'}).join("");
+  var list=document.getElementById("apps-list");
+  list.innerHTML=APPS.map(function(a){
+    var r=REL[a.k]||{},has=!!(r.inst);
+    var ver=has?'<span class="chip ver">'+t("latest")+' '+esc(r.tag||"")+'</span>':'<span class="chip soon"><svg class="ic"><use href="#i-schedule"/></svg>'+t("soon")+' · v'+esc(a.ver)+'</span>';
+    var os='<span class="chip"><svg class="ic"><use href="#i-'+(a.os==="android"?"android":"desktop_windows")+'"/></svg>'+esc(a.pl[lang])+'</span>';
+    var cnt=has&&r.total?'<span class="chip"><svg class="ic"><use href="#i-arrow_downward"/></svg>'+fmt(r.total)+' '+t("dls")+'</span>':"";
+    var dl=has?'<a class="btn primary" data-dl="'+a.k+'" data-kind="installer" href="'+esc(r.inst.u)+'" rel="noopener"><svg class="ic"><use href="#i-download"/></svg>'+t("dl")+(r.inst.s?' <span style="opacity:.8;font-size:12.5px">· '+mb(r.inst.s)+'</span>':"")+'</a>'
+             :'<span class="btn primary" aria-disabled="true"><svg class="ic"><use href="#i-hourglass_empty"/></svg>'+t("soon")+'</span>';
+    var gd=(has&&r.guide)?'<a class="btn secondary" data-dl="'+a.k+'" data-kind="guide" href="'+esc(r.guide.u)+'" rel="noopener"><svg class="ic"><use href="#i-menu_book"/></svg>'+t("guide")+'</a>'
+             :'<span class="btn secondary" aria-disabled="true"><svg class="ic"><use href="#i-menu_book"/></svg>'+t("guide")+'</span>';
+    var extra=has?'<span class="ask"><a href="'+esc(r.url)+'" target="_blank" rel="noopener">'+t("notes")+'</a></span>'
+                 :'<span class="ask">'+t("ask")+' <a href="mailto:fajriasfaro@gmail.com?subject='+encodeURIComponent(a.n+" installer")+'">'+t("askl")+'</a></span>';
+    return '<article class="app" id="app-'+a.k+'"><img src="assets/icons/'+a.k+'.png" alt="'+a.n+' icon" width="56" height="56">'+
+      '<div><h3>'+a.n+'<span class="stage">'+esc(a.st[lang])+'</span></h3><p>'+esc(a.d[lang])+'</p><div class="meta">'+ver+os+cnt+'</div></div>'+
+      '<div class="actions">'+dl+gd+extra+'</div></article>'}).join("")}
+
+document.addEventListener("click",function(e){
+  var a=e.target.closest&&e.target.closest("a[data-dl]");if(!a)return;
+  hit((a.getAttribute("data-kind")==="guide"?"guide-":"dl-")+a.getAttribute("data-dl"));
+  toast(t("toast_dl"))});
+
+/* language */
+function setLang(l){lang=(l==="id")?"id":"en";document.documentElement.lang=lang;ls("omni-lang",lang);
+  document.querySelectorAll("[data-i18n]").forEach(function(el){var k=el.getAttribute("data-i18n");if(!(k in EN))EN[k]=el.textContent;el.textContent=lang==="id"&&TXT.id[k]!=null?TXT.id[k]:EN[k]});
+  document.querySelectorAll("[data-i18n-html]").forEach(function(el){var k=el.getAttribute("data-i18n-html");if(!(k in EN))EN[k]=el.innerHTML;el.innerHTML=lang==="id"&&TXT.id[k]!=null?TXT.id[k]:EN[k]});
+  document.querySelectorAll(".lang button").forEach(function(b){b.setAttribute("aria-pressed",b.getAttribute("data-lang")===lang?"true":"false")});
+  render();meText()}
+document.querySelectorAll(".lang button").forEach(function(b){b.addEventListener("click",function(){setLang(b.getAttribute("data-lang"))})});
+
+/* stats dialog */
+var dlg=document.getElementById("stats");
+function meText(){var b=document.getElementById("me-btn"),s=document.getElementById("me-txt");if(!b)return;b.textContent=counting?t("me_on"):t("me_off");s.textContent=counting?t("me_t_on"):t("me_t_off")}
+document.getElementById("me-btn").addEventListener("click",function(){counting=!counting;ls("omni-nocount",counting?null:"1");meText()});
+document.getElementById("close-stats").addEventListener("click",function(){dlg.close()});
+dlg.addEventListener("click",function(e){if(e.target===dlg)dlg.close()});
+document.getElementById("open-stats").addEventListener("click",function(){
+  if(dlg.showModal)dlg.showModal();else dlg.setAttribute("open","");
+  var body=document.getElementById("st-body");
+  body.innerHTML=APPS.map(function(a){var r=REL[a.k]||{};return '<tr><td>'+a.n+'</td><td id="c-dl-'+a.k+'">…</td><td id="c-guide-'+a.k+'">…</td><td>'+(r.inst?fmt(r.total):"–")+'</td></tr>'}).join("");
+  var keys=["visits","visitors"];APPS.forEach(function(a){keys.push("dl-"+a.k,"guide-"+a.k)});
+  Promise.all(keys.map(function(k){return getCount(k).catch(function(){return null})})).then(function(v){
+    var m={};keys.forEach(function(k,i){m[k]=v[i]});
+    if(v.every(function(x){return x===null})){toast(t("st_err"))}
+    document.getElementById("k-visits").textContent=fmt(m.visits);
+    document.getElementById("k-visitors").textContent=fmt(m.visitors);
+    var c=0;APPS.forEach(function(a){c+=(m["dl-"+a.k]||0)+(m["guide-"+a.k]||0);
+      document.getElementById("c-dl-"+a.k).textContent=fmt(m["dl-"+a.k]);document.getElementById("c-guide-"+a.k).textContent=fmt(m["guide-"+a.k])});
+    document.getElementById("k-clicks").textContent=fmt(c)})});
+
+/* start */
+if(/[?&](me|nocount)\b/.test(location.search)){counting=false;ls("omni-nocount","1")}
+var saved=ls("omni-lang");setLang(saved||((navigator.language||"").toLowerCase().indexOf("id")===0?"id":"en"));
+if(counting){hit("visits");if(!ls("omni-seen")){hit("visitors");ls("omni-seen","1")}}
+loadReleases().then(render);
+})();
+</script>
+</body>
+</html>
